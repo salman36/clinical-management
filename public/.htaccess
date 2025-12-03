@@ -1,0 +1,45 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews
+    </IfModule>
+
+    RewriteEngine On
+
+    RewriteCond %{HTTP_HOST} ^(ccms|cms)
+    # RewriteRule (.*)$ https://haccms.ibex.co/city_school_v2/$1 [R=301,L]
+    RewriteCond %{REQUEST_URI} !^public
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# <IfModule mod_headers.c>
+#         Header add Content-Security-Policy "default-src 'self' ; style-src 'self' *.googleapis.com  code.ionicframework.com ; font-src 'self' *.gstatic.com code.ionicframework.com  *.fonts.googleapis.com; script-src 'self' 'nonce-2726c7f26c'; connect-src 'self' wss://*.ibex.co:* wss://*.ibexglobal.com:*; img-src * 'self' data: https:;"
+#         Header set X-Content-Type-Options "nosniff"
+#         Header always set Referrer-Policy "same-origin"
+
+# </IfModule> 
+
+# <FilesMatch "bower.json|composer.lock|composer.json|gulpfile.js|package.json|package-lock.json|phpunit.xml|yarn.lock">
+#     Order Deny,Allow
+#     Deny from all
+# </FilesMatch>
+
+# <Files "vendor/composer/installed.json|vendor/phpunit/phpunit/README.md|vendor/phpunit/phpunit/appveyor.yml|vendor/phpunit/phpunit/composer.json|vendor/phpunit/phpunit/phpunit.xml|vendor/phpunit/phpunit/build.xml">
+#     Order Deny,Allow
+#     Deny from all
+# </Files>
+
+# <FilesMatch ".(tpl|ttf|woff|woff2|css|js|jpeg|jpg|ico|png)(.*)">
+#    Header set Cache-Control "max-age=86400"
+#    Header set Pragma "max-age=86400"
+# </FilesMatch>

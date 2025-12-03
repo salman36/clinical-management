@@ -1,0 +1,311 @@
+@extends('layouts.admin_template')
+
+@section('header_scripts')
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/dataTables.bootstrap.min.css') }}"/>
+
+
+
+@endsection
+@section('top_form_buttons')
+    <a class="btn btn-danger btn-sm pull-right" href="{{url('callcenter_reports')}}"><span><i class="fa fa-arrow-left"></i></span>&nbsp;Back</a>
+@endsection
+@section('content')
+
+    <div class="row">
+        <div class="col-md-12">
+            @if (count($errors) > 0)
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
+    </div>
+    <form class="form-horizontal" method="post"  action="#">
+        {{ csrf_field() }}
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group {{ $errors->has('client_id') ? ' has-error' : '' }} required-field">
+                    <label for="client_id" class="col-md-4 control-label">Client</label>
+
+                    <div class="col-md-8">
+                        <select name="client_name" id="client_name" class="select2 form-control" required>
+                            <option value="">Select</option>
+
+                            @foreach($clients as $client)
+                                <option value="{{ $client->client_name }}" @if( $client->client_name == $clientID ) selected @endif>{{ $client->client_name }}</option>
+                            @endforeach
+
+                        </select>
+
+                        @if ($errors->has('client_id'))
+                            <span class="help-block">
+                                    <strong>{{ $errors->first('client_name') }}</strong>
+                                </span>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group {{ $errors->has('start_date') ? ' has-error' : '' }} required-field">
+                    <label for="start_date" class="col-md-4 control-label">Start Date</label>
+
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <div class='input-group date' id='datetimepicker2'>
+                        <input id="start_date" type="text" class="form-control" name="start_date" value="<?=(isset($_REQUEST['start_date']) ? $_REQUEST['start_date'] : date("y-m-d 00:00:00") ) ?>" required/>
+                                <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                        @if ($errors->has('start_date'))
+                            <span class="help-block">
+                                    <strong>{{ $errors->first('start_date') }}</strong>
+						</span>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group {{ $errors->has('end_date') ? ' has-error' : '' }} required-field">
+                    <label for="start_date" class="col-md-4 control-label">End Date</label>
+
+                    <div class="col-md-7">
+
+                        <div class="form-group">
+                            <div class='input-group date' id='datetimepicker1'>
+
+                        <input id="end_date" type="text" class="form-control" name="end_date" value="<?=(isset($_REQUEST['end_date']) ? $_REQUEST['end_date'] : date("y-m-d 23:59:59") ) ?>" required/>
+                                <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                        @if ($errors->has('end_date'))
+                            <span class="help-block">
+                                    <strong>{{ $errors->first('end_date') }}</strong>
+						</span>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="btn-toolbar">
+
+            <button type="button" onclick="ajax()"  class="btn btn-success pull-right"><i class="fa fa-save"></i> Submit</button>
+        </div>
+
+    </form>
+
+<br>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered dataTable">
+                    <thead>
+                    <tr>
+                        <th>Cell#</th>
+                        <th>SMS</th>
+                        <th>Client</th>
+                        <th>Schedule Date</th>
+                        <th>Send At</th>
+                        <th>Source</th>
+
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5">No data available in table</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+@endsection
+
+@section('footer_scripts')
+    <script type="text/javascript">
+        $(function () {
+            $('#datetimepicker1').datetimepicker({format: 'YYYY-MM-DD HH:mm:ss'});
+            $('#datetimepicker2').datetimepicker({format: 'YYYY-MM-DD HH:mm:ss'});
+
+            $('#datetimepicker1 ,#datetimepicker2').datetimepicker().on('dp.change', function(e){
+                $(this).data('DateTimePicker').hide();
+            });
+
+        });
+
+        $('#sms_table').DataTable( {
+            dom: 'Bfrtip',
+            buttons: [
+                {
+                    extend: 'csvHtml5',
+                    text:      '<i class="fa fa-file-text-o"></i>&nbsp; CSV',
+                    title: 'SmsReport'+getDateTime()
+                },
+                {
+                    extend: 'excelHtml5',
+                    text:      '<i class="fa fa-file-excel-o"></i>&nbsp; Excel',
+                    title: 'SmsReport'+getDateTime()
+                },
+                {
+                    extend: 'pdfHtml5',
+                    text:      '<i class="fa fa-file-pdf-o"></i>&nbsp; PDF',
+                    title: 'SmsReport'+getDateTime(),
+                    orientation:'Portrait'
+                }
+            ]
+        } );
+
+        function getDateTime() {
+            var now     = new Date();
+            var year    = now.getFullYear();
+            var month   = now.getMonth()+1;
+            var day     = now.getDate();
+            var hour    = now.getHours();
+            var minute  = now.getMinutes();
+            var second  = now.getSeconds();
+            if(month.toString().length == 1) {
+                month = '0'+month;
+            }
+            if(day.toString().length == 1) {
+                day = '0'+day;
+            }
+            if(hour.toString().length == 1) {
+                hour = '0'+hour;
+            }
+            if(minute.toString().length == 1) {
+                minute = '0'+minute;
+            }
+            if(second.toString().length == 1) {
+                second = '0'+second;
+            }
+            var dateTime = year+'-'+month+'-'+day+' '+hour+':'+minute+':'+second;
+            return dateTime;
+        }
+
+
+
+        function validation()
+        {
+            var start_date=$("#start_date").val();
+            var end_date=$("#end_date").val();
+            var client_name=$("#client_name").val();
+            if(client_name == '' ){
+                alert('Please select Client');
+                return false;
+            }
+            else if(start_date == '' ){
+                alert('Please enter start date');
+                return false;
+            }else if(end_date == '' ){
+                alert('Please enter end date');
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+    <script>
+        var table=null;
+        function ajax() {
+            if(!validation()){
+                return;
+            }
+            console.log("done");
+            var start_date=$("#start_date").val();
+            var end_date=$("#end_date").val();
+            var client_name=$("#client_name").val();
+
+
+            if ( $.fn.dataTable.isDataTable( 'table' ) ) {
+                  table.destroy();
+                 table = $('table').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    stateSave: true,
+                    pagingType: "full_numbers",
+                    ajax: '{{url('sms_report/ajax/')}}/' + start_date + '/' + end_date + '/' + client_name,
+                    columns: [
+                        {data: 'send_to', name: 'send_to'},
+                        {data: 'sms_data', name: 'sms_data'},
+                        {data: 'client_name', name: 'client_name'},
+                        {data: 'scheduled_time', name: 'scheduled_time'},
+                        {data: 'send_at', name: 'send_at'},
+                        {data: 'source', name: 'source'}
+                    ],
+                     dom: 'Bfrtip',
+                     buttons: [
+                         {
+                             extend: 'csvHtml5',
+                             text:      '<i class="fa fa-file-text-o"></i>&nbsp; CSV',
+                             title: 'SmsReport'+getDateTime()
+                         },
+                         {
+                             extend: 'excelHtml5',
+                             text:      '<i class="fa fa-file-excel-o"></i>&nbsp; Excel',
+                             title: 'SmsReport'+getDateTime()
+                         },
+                         {
+                             extend: 'pdfHtml5',
+                             text:      '<i class="fa fa-file-pdf-o"></i>&nbsp; PDF',
+                             title: 'SmsReport'+getDateTime(),
+                             orientation:'Portrait'
+                         }
+                     ]
+                });
+            }else{
+                table = $('table').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    stateSave: true,
+                    pagingType: "full_numbers",
+                    ajax: '{{url('sms_report/ajax/')}}/' + start_date + '/' + end_date + '/' + client_name,
+                    columns: [
+                        {data: 'send_to', name: 'send_to'},
+                        {data: 'sms_data', name: 'sms_data'},
+                        {data: 'client_name', name: 'client_name'},
+                        {data: 'scheduled_time', name: 'scheduled_time'},
+                        {data: 'send_at', name: 'send_at'},
+                        {data: 'source', name: 'source'}
+                    ],dom: 'Bfrtip',
+                    buttons: [
+                        {
+                            extend: 'csvHtml5',
+                            text:      '<i class="fa fa-file-text-o"></i>&nbsp; CSV',
+                            title: 'SmsReport'+getDateTime()
+                        },
+                        {
+                            extend: 'excelHtml5',
+                            text:      '<i class="fa fa-file-excel-o"></i>&nbsp; Excel',
+                            title: 'SmsReport'+getDateTime()
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            text:      '<i class="fa fa-file-pdf-o"></i>&nbsp; PDF',
+                            title: 'SmsReport'+getDateTime(),
+                            orientation:'Portrait'
+                        }
+                    ]
+                });
+                $('.buttons-excel, .buttons-csv,.buttons-pdf').each(function() {
+                    $(this).removeClass('btn-default').addClass('btn btn-primary')
+                })
+            }
+        };
+
+
+    </script>
+@endsection

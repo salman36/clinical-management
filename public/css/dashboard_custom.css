@@ -1,0 +1,26 @@
+.control-label{
+    margin-top: 6px !important;
+}
+
+.fixtable tbody>tr>td{
+    border: 1px solid #d0d0d0;
+}
+.fixtable.table>thead:first-child>tr:first-child>th {
+    border: 1px solid #d0d0d0;
+    font-size: 13px;
+    padding: 10px 3px;
+}
+.fixtable tbody tr td {
+
+}
+.fixtable tbody tr td a{
+    color: #444444 !important;
+    font-size:12px;
+}
+.tablescrol{
+    max-height: 400px;
+    overflow-y: auto;
+}
+.fixtable.table-hover>tbody>tr:hover {
+    background-color: #d2d9ff;
+}

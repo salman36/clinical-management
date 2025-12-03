@@ -1,0 +1,63 @@
+{
+  "_from": "multiselect-two-sides",
+  "_id": "multiselect-two-sides@2.5.0",
+  "_inBundle": false,
+  "_integrity": "sha1-VQClj/nS99y2voj9ZKp75oGWVXE=",
+  "_location": "/multiselect-two-sides",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "tag",
+    "registry": true,
+    "raw": "multiselect-two-sides",
+    "name": "multiselect-two-sides",
+    "escapedName": "multiselect-two-sides",
+    "rawSpec": "",
+    "saveSpec": null,
+    "fetchSpec": "latest"
+  },
+  "_requiredBy": [
+    "#USER",
+    "/"
+  ],
+  "_resolved": "https://registry.npmjs.org/multiselect-two-sides/-/multiselect-two-sides-2.5.0.tgz",
+  "_shasum": "5500a58ff9d2f7dcb6be88fd64aa7be681965571",
+  "_spec": "multiselect-two-sides",
+  "_where": "D:\\Programming\\Ampps\\www\\admin_ccms_v2",
+  "author": {
+    "name": "Adrian Crisan",
+    "email": "adrian.crisan88@gmail.com"
+  },
+  "bugs": {
+    "url": "https://github.com/crlcu/multiselect/issues"
+  },
+  "bundleDependencies": false,
+  "dependencies": {
+    "jquery": ">=1.7"
+  },
+  "deprecated": false,
+  "description": "jQuery multiselect plugin with two sides",
+  "devDependencies": {
+    "gulp": "^3.9.1",
+    "gulp-rename": "^1.2.2",
+    "gulp-strip-debug": "^1.1.0",
+    "gulp-uglify": "^2.0.0",
+    "jasmine": "^2.5.3",
+    "standard-version": "^4.3.0"
+  },
+  "homepage": "https://github.com/crlcu/multiselect#readme",
+  "keywords": [
+    "multiselect"
+  ],
+  "license": "MIT",
+  "main": "dist/js/multiselect.min.js",
+  "name": "multiselect-two-sides",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crlcu/multiselect.git"
+  },
+  "scripts": {
+    "release": "standard-version",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "version": "2.5.0"
+}

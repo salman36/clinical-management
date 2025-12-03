@@ -1,0 +1,113 @@
+
+.special-border {
+    border-color: #e1e1e1 !important;
+}
+
+.message-hiring-manager {
+    border-radius: 10px;
+    background: rgb(242, 242, 242);
+    padding: 20px;
+    /*max-width: 600px;*/
+    margin-bottom: 10px;
+}
+
+.ms-container {
+    display: table !important;
+    margin: 0 auto;
+}
+
+.heading-style {
+    background-color: #e1e1e1;
+    padding: 5px 5px;
+}
+
+.collicon, .colliconnew {
+    cursor: pointer;
+}
+
+.colliconnew {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.collicon::before, .colliconnew span:before {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: 14px;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.collicon::before, .colliconnew span:before {
+    content: "\f068";
+
+}
+
+.collicon.collapsed::before, .colliconnew.collapsed span:before {
+    content: "\f067" !important;
+}
+
+.topicon {
+    color: #fff;
+    padding: 5px;
+    text-align: right;
+    width: 100%;
+    position: absolute;
+    right: 10px;
+    top: 7px;
+}
+
+.colliconnew span {
+    font-size: 14px;
+}
+.margin-top {
+    margin-top: 10px !important;
+}
+.margin-top-s {
+    margin-top: 7px;
+}
+.resize {
+    resize:vertical;
+    max-height: 100px;
+    min-height: 100px;
+}
+.border-right {
+    border-right: 1px solid #d2d6de;
+    border-left: 1px solid #d2d6de;
+}
+.border-bg {
+    background: #3c8dbc;
+    color:#ffff;
+}
+.txt-align {
+    text-align:center; 
+    margin:10px 0 200px  0;
+    display: none;
+}
+.pst-fixed {
+    position: fixed;
+    display: inline-block;
+    margin: 120px 0 0 -100px;
+    z-index: 10012;
+}
+.snstv-mrgn {
+    margin: 12px 0px 13px 0px;
+}
+/* div.dataTables_scrollBody thead {           
+    display: none;
+} */
+
+.dataTables_scrollBody thead tr[role="row"]{
+    visibility: collapse !important;
+}
+
+
+.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
+    color: #555 !important;
+    cursor: default !important;
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    border-bottom-color: transparent !important;
+}

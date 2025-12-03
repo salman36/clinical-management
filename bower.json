@@ -1,0 +1,15 @@
+{
+  "name": "laravel_demo",
+  "dependencies": {
+    "datatables.net-bs": "^2.1.1",
+    "jstree": "^3.3.4",
+    "chosen": "^1.7.0",
+    "font-awesome": "^4.7.0",
+    "bootstrap": "^3.3.7",
+    "smartmenus": "^1.0.1",
+    "Sortable": "sortablejs#^1.6.0"
+  },
+  "resolutions": {
+    "jquery": ">= 2.1.0"
+  }
+}
